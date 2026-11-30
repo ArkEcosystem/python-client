@@ -27,7 +27,7 @@ If you have any questions, requests or ideas open an issue or ask us in #python 
 
 ### Prerequisites
 
-- Python >= 3.8
+- Python >= 3.11
 
 ### Setup
 
@@ -74,18 +74,12 @@ pip install -r requirements.txt
 Run the following command to install the package in development mode:
 
 ```bash
-python setup.py develop
+pip install -e .
 ```
 
 6. Run the tests
 
 Use pytest to run the tests and ensure everything is working correctly:
-
-```bash
-python setup.py test
-```
-
-Or directly with pytest:
 
 ```bash
 pytest
