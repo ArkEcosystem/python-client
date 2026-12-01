@@ -20,4 +20,3 @@ def test_request_post_calls_connection_post_with_correct_params(mocker):
     resource.request_post('spongebob', data={'one': 'two'}, params={'foo': 'bar'})
 
     post_mock.assert_called_once_with('spongebob', data={'one': 'two'}, params={'foo': 'bar'})
-

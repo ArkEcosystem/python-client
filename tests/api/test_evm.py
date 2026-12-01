@@ -1,4 +1,5 @@
 import json
+
 import responses
 
 from client import Client
@@ -15,7 +16,7 @@ def test_eth_call_methods_correct_url():
     client = Client('http://127.0.0.1:4002/evm/api')
     client.evm.call({
         'method': 'eth_call',
-        'params': [[{ 'random': 'data' }], 'latest'],
+        'params': [[{'random': 'data'}], 'latest'],
         'id': None,
     })
     assert len(responses.calls) == 1
@@ -23,6 +24,6 @@ def test_eth_call_methods_correct_url():
     assert json.loads(responses.calls[0].request.body.decode()) == {
         'jsonrpc': '2.0',
         'method': 'eth_call',
-        'params': [[{ 'random': 'data' }], 'latest'],
+        'params': [[{'random': 'data'}], 'latest'],
         'id': None,
     }

@@ -3,7 +3,7 @@ from typing import Literal, TypedDict
 
 PayloadData = dict[str, str | int | float]
 
-BlockParameter = Literal["earliest", "latest", "safe", "finalized", "pending"]
+BlockParameter = Literal['earliest', 'latest', 'safe', 'finalized', 'pending']
 
 
 class EvmBodyPartialParams(TypedDict, total=False):

@@ -1,11 +1,10 @@
 from typing import Union
-from client.api.contracts import Contracts
-from client.connection import ClientHosts, Connection
+
 from client.api.api_nodes import ApiNodes
 from client.api.blockchain import Blockchain
 from client.api.blocks import Blocks
 from client.api.commits import Commits
-from client.api.validators import Validators
+from client.api.contracts import Contracts
 from client.api.evm import EVM
 from client.api.node import Node
 from client.api.peers import Peers
@@ -13,8 +12,11 @@ from client.api.receipts import Receipts
 from client.api.rounds import Rounds
 from client.api.tokens import Tokens
 from client.api.transactions import Transactions
+from client.api.validators import Validators
 from client.api.votes import Votes
 from client.api.wallets import Wallets
+from client.connection import ClientHosts, Connection
+
 
 class Client(object):
 

@@ -21,17 +21,26 @@ class Tokens(Resource):
     def all(self, query: Optional[TokensQuery] = None) -> PaginatedResponse[TokenResponse]:
         return self.with_endpoint('api').request_get('tokens', query)
 
-    def transfers(self, query: Optional[TokenTransfersQuery] = None) -> TokenPaginatedResponseResults[TokenActionsResponse]:
+    def transfers(
+        self,
+        query: Optional[TokenTransfersQuery] = None,
+    ) -> TokenPaginatedResponseResults[TokenActionsResponse]:
         return self.with_endpoint('api').request_get(
             'tokens/transfers', query
         )
 
-    def approvals(self, query: Optional[TokenApprovalsQuery] = None) -> TokenPaginatedResponseResults[TokenActionsResponse]:
+    def approvals(
+        self,
+        query: Optional[TokenApprovalsQuery] = None,
+    ) -> TokenPaginatedResponseResults[TokenActionsResponse]:
         return self.with_endpoint('api').request_get(
             'tokens/approvals', query
         )
 
-    def whitelist(self, query: Optional[PaginatedQuery] = None) -> PaginatedResponse[TokenWhitelistResponse]:
+    def whitelist(
+        self,
+        query: Optional[PaginatedQuery] = None,
+    ) -> PaginatedResponse[TokenWhitelistResponse]:
         return self.with_endpoint('api').request_get(
             'tokens/whitelist', query
         )

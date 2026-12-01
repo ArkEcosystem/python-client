@@ -35,7 +35,8 @@ class WalletResponse(TypedDict):
     tokenCount: int
 
 
-# Functional form required: keys contain dots (e.g. 'balance.from') which are not valid Python identifiers
+# Functional form required: keys contain dots (e.g. 'balance.from') which are not
+# valid Python identifiers
 WalletsQuery = TypedDict(
     'WalletsQuery',
     {
