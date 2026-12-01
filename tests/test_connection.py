@@ -41,6 +41,15 @@ def test_connection_with_hosts_dict():
     assert connection.session.hostname == 'http://127.0.0.1:4003/api'
 
 
+@pytest.mark.parametrize('endpoint', ['transactions', 'evm'])
+def test_connection_with_endpoint_falls_back_to_api_host_when_not_set(endpoint):
+    connection = Connection('http://127.0.0.1:4003/api')
+
+    connection.with_endpoint(endpoint)
+
+    assert connection.session.hostname == 'http://127.0.0.1:4003/api'
+
+
 def test_connection_request_retry_successful():
     responses.add(
         responses.GET,

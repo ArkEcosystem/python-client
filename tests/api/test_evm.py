@@ -12,7 +12,11 @@ def test_eth_call_methods_correct_url():
         status=200
     )
 
-    client = Client('http://127.0.0.1:4002/evm/api')
+    client = Client({
+        'api': 'http://127.0.0.1:4002/api',
+        'transactions': None,
+        'evm': 'http://127.0.0.1:4002/evm/api',
+    })
     client.evm.call({
         'method': 'eth_call',
         'params': [[{ 'random': 'data' }], 'latest'],
