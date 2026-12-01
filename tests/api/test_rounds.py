@@ -1,5 +1,3 @@
-import json
-
 import responses
 
 from client import ArkClient

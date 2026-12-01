@@ -14,6 +14,7 @@ def test_connection_creation_sets_default_session_headers_and_variables():
     assert isinstance(connection.session, requests.Session)
     assert connection.session.headers['Content-Type'] == 'application/json'
 
+
 def test_connection_request_retry_successful():
     responses.add(
         responses.GET,
@@ -46,7 +47,7 @@ def test_connection_raises_for_request_retry_failure():
 
     connection = Connection('http://127.0.0.1:4003')
 
-    with pytest.raises(ArkHTTPException) as exception:
+    with pytest.raises(ArkHTTPException):
         connection.get('spongebob')
 
     assert len(responses.calls) == 3

@@ -1,5 +1,6 @@
 from flatten_dict import flatten
 
+
 class Resource(object):
 
     def __init__(self, connection):

@@ -1,5 +1,3 @@
-import json
-
 import responses
 
 from client import ArkClient
@@ -108,7 +106,7 @@ def test_locks_calls_correct_url_with_additional_params():
     )
 
     client = ArkClient('http://127.0.0.1:4002')
-    client.wallets.locks(wallet_id=wallet_id, page=5, limit=69, orderBy="timestamp.epoch")
+    client.wallets.locks(wallet_id=wallet_id, page=5, limit=69, orderBy='timestamp.epoch')
     assert len(responses.calls) == 1
     assert responses.calls[0].request.url.startswith('http://127.0.0.1:4002/wallets/12345/locks?')
     assert 'page=5' in responses.calls[0].request.url
@@ -162,9 +160,11 @@ def test_transactions_calls_correct_url_with_additional_params():
     )
 
     client = ArkClient('http://127.0.0.1:4002')
-    client.wallets.transactions(wallet_id=wallet_id, page=5, limit=69, orderBy="timestamp.epoch")
+    client.wallets.transactions(wallet_id=wallet_id, page=5, limit=69, orderBy='timestamp.epoch')
     assert len(responses.calls) == 1
-    assert responses.calls[0].request.url.startswith('http://127.0.0.1:4002/wallets/12345/transactions?')
+    assert responses.calls[0].request.url.startswith(
+        'http://127.0.0.1:4002/wallets/12345/transactions?'
+    )
     assert 'page=5' in responses.calls[0].request.url
     assert 'limit=69' in responses.calls[0].request.url
     assert 'orderBy=timestamp.epoch' in responses.calls[0].request.url
