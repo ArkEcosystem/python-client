@@ -53,7 +53,11 @@ def test_create_calls_correct_url_with_data():
         status=200
     )
 
-    client = Client('http://127.0.0.1:4002/tx/api')
+    client = Client({
+        'api': 'http://127.0.0.1:4002/api',
+        'transactions': 'http://127.0.0.1:4002/tx/api',
+        'evm': None,
+    })
     client.transactions.create([{'random': 'data'}])
     assert len(responses.calls) == 1
     assert responses.calls[0].request.url == (

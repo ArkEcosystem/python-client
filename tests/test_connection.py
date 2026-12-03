@@ -41,6 +41,15 @@ def test_connection_with_hosts_dict():
     assert connection.session.hostname == 'http://127.0.0.1:4003/api'
 
 
+@pytest.mark.parametrize('endpoint', ['transactions', 'evm'])
+def test_connection_with_endpoint_falls_back_to_api_host_when_not_set(endpoint):
+    connection = Connection('http://127.0.0.1:4003/api')
+
+    connection.with_endpoint(endpoint)
+
+    assert connection.session.hostname == 'http://127.0.0.1:4003/api'
+
+
 def test_connection_request_retry_successful():
     responses.add(
         responses.GET,
@@ -147,7 +156,7 @@ def test_http_methods_call_correct_url_and_return_correct_response(method, func_
 
 @pytest.mark.parametrize('method,func_name', [
     (responses.GET, 'get'),
-    # (responses.POST, 'post'),
+    (responses.POST, 'post'),
 ])
 def test_http_methods_call_correct_url_with_params_and_return_correct_response(method, func_name):
     responses.add(
@@ -171,10 +180,8 @@ def test_session_detects_hostname_correctly():
 
 
 def test_session_throws_error_when_missing_hostname():
-    with pytest.raises(ValueError) as exception:
+    with pytest.raises(ValueError, match='hostname is required'):
         Session()
-
-        assert exception.value == 'hostname is required'
 
 
 def test_session_prepends_hostname_to_url():
