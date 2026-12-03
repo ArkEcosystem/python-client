@@ -4,7 +4,7 @@ import requests
 
 import responses
 
-from client.connection import Connection
+from client.connection import Connection, Session
 from client.exceptions import ArkHTTPException
 
 
@@ -13,6 +13,20 @@ def test_connection_creation_sets_default_session_headers_and_variables():
     assert connection.hostname == 'http://127.0.0.1:4003'
     assert isinstance(connection.session, requests.Session)
     assert connection.session.headers['Content-Type'] == 'application/json'
+
+
+def test_session_prepare_request_prefixes_url_with_hostname():
+    session = Session(hostname='http://127.0.0.1:4003')
+    prepared = session.prepare_request(requests.Request('GET', 'spongebob'))
+    assert prepared.url == 'http://127.0.0.1:4003/spongebob'
+
+
+def test_session_prepare_request_leaves_url_unchanged_without_hostname():
+    session = Session()
+    assert session.hostname is None
+
+    prepared = session.prepare_request(requests.Request('GET', 'http://127.0.0.1:4003/spongebob'))
+    assert prepared.url == 'http://127.0.0.1:4003/spongebob'
 
 
 def test_connection_request_retry_successful():

@@ -20,8 +20,7 @@ retry = backoff.on_exception(backoff.expo,
 class Session(requests.Session):
 
     def __init__(self, *args, **kwargs):
-        if 'hostname' in kwargs:
-            self.hostname = kwargs.pop('hostname')
+        self.hostname = kwargs.pop('hostname', None)
         super().__init__(*args, **kwargs)
 
     @retry

@@ -1,3 +1,5 @@
+import json
+
 import responses
 
 from client import ArkClient
@@ -64,3 +66,39 @@ def test_get_calls_correct_url():
 
     assert len(responses.calls) == 1
     assert responses.calls[0].request.url == 'http://127.0.0.1:4002/locks/12345'
+
+
+def test_unlocked_calls_correct_url_with_default_params():
+    responses.add(
+        responses.POST,
+        'http://127.0.0.1:4002/locks/unlocked',
+        json={'success': True},
+        status=200
+    )
+
+    client = ArkClient('http://127.0.0.1:4002')
+    client.locks.unlocked({'ids': ['12345', '67890']})
+    assert len(responses.calls) == 1
+    assert responses.calls[0].request.url == 'http://127.0.0.1:4002/locks/unlocked?limit=100'
+    assert json.loads(responses.calls[0].request.body.decode()) == {
+        'ids': ['12345', '67890']
+    }
+
+
+def test_unlocked_calls_correct_url_with_passed_in_params():
+    responses.add(
+        responses.POST,
+        'http://127.0.0.1:4002/locks/unlocked',
+        json={'success': True},
+        status=200
+    )
+
+    client = ArkClient('http://127.0.0.1:4002')
+    client.locks.unlocked({'ids': ['12345']}, page=5, limit=69)
+    assert len(responses.calls) == 1
+    assert responses.calls[0].request.url.startswith('http://127.0.0.1:4002/locks/unlocked?')
+    assert 'page=5' in responses.calls[0].request.url
+    assert 'limit=69' in responses.calls[0].request.url
+    assert json.loads(responses.calls[0].request.body.decode()) == {
+        'ids': ['12345']
+    }
