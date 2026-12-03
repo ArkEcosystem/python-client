@@ -1,8 +1,9 @@
 
 import backoff
+
 import requests
 
-from client.exceptions import ArkHTTPException, ArkParameterException
+from client.exceptions import ArkHTTPException
 
 
 def giveup_handler(_):

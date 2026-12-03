@@ -1,5 +1,3 @@
-import pytest
-
 from client.client import ArkClient
 from client.connection import Connection
 

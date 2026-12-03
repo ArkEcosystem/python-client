@@ -1,5 +1,3 @@
-import json
-
 import responses
 
 from client import ArkClient
@@ -44,7 +42,7 @@ def test_all_calls_correct_url_with_additional_params():
     )
 
     client = ArkClient('http://127.0.0.1:4002')
-    client.blocks.all(page=5, limit=69, orderBy="timestamp.epoch", height=6838329)
+    client.blocks.all(page=5, limit=69, orderBy='timestamp.epoch', height=6838329)
     assert len(responses.calls) == 1
     assert responses.calls[0].request.url.startswith('http://127.0.0.1:4002/blocks?')
     assert 'page=5' in responses.calls[0].request.url
