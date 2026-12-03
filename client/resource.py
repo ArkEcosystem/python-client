@@ -1,7 +1,9 @@
 from typing import Literal
+
 from flatten_dict import flatten
 
 from client.connection import Connection
+
 
 class Resource(object):
 

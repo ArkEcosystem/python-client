@@ -1,6 +1,8 @@
 
 from typing import Literal, Optional, TypedDict, Union
+
 import backoff
+
 import requests
 
 from client.exceptions import ArkHTTPException
@@ -21,6 +23,7 @@ class ClientHosts(TypedDict):
     api: str
     transactions: Optional[str]
     evm: Optional[str]
+
 
 class Session(requests.Session):
 
@@ -43,6 +46,7 @@ class Session(requests.Session):
         request.url = f'{self.hostname}/{request.url}'
 
         return super().prepare_request(request)
+
 
 class Connection(object):
     session: Session

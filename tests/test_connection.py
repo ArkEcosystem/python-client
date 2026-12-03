@@ -174,8 +174,8 @@ def test_http_methods_call_correct_url_with_params_and_return_correct_response(m
 
 
 def test_session_detects_hostname_correctly():
-    session = Session(hostname="test.com")
-    assert session.hostname == "test.com"
+    session = Session(hostname='test.com')
+    assert session.hostname == 'test.com'
     assert isinstance(session, requests.Session)
 
 
@@ -192,7 +192,7 @@ def test_session_prepends_hostname_to_url():
         status=200
     )
 
-    session = Session(hostname="http://test.com")
+    session = Session(hostname='http://test.com')
 
     session.get('spongebob')
     assert len(responses.calls) == 1

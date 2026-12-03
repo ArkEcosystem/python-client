@@ -14,7 +14,10 @@ from client.types.transactions import (
 
 class Transactions(Resource):
 
-    def all(self, query: Optional[TransactionsQuery] = None) -> PaginatedResponse[TransactionResponse]:
+    def all(
+        self,
+        query: Optional[TransactionsQuery] = None,
+    ) -> PaginatedResponse[TransactionResponse]:
         return self.with_endpoint('api').request_get(
             'transactions', query
         )

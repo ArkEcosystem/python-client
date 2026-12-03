@@ -2,9 +2,14 @@ from typing import Optional
 
 from client.resource import Resource
 from client.types import PaginatedResponse, Response
-from client.types.transactions import TransactionResponse, TransactionsQuery
-from client.types.wallets import WalletResponse, WalletTokensForQuery, WalletTokensQuery, WalletsQuery
 from client.types.tokens import TokenActionsResponse, TokenPaginatedResponseResults
+from client.types.transactions import TransactionResponse, TransactionsQuery
+from client.types.wallets import (
+    WalletResponse,
+    WalletTokensForQuery,
+    WalletTokensQuery,
+    WalletsQuery,
+)
 
 
 class Wallets(Resource):
@@ -65,7 +70,10 @@ class Wallets(Resource):
             f'wallets/{address}/tokens', query
         )
 
-    def tokens(self, query: Optional[WalletTokensQuery] = None) -> TokenPaginatedResponseResults[TokenActionsResponse]:
+    def tokens(
+        self,
+        query: Optional[WalletTokensQuery] = None,
+    ) -> TokenPaginatedResponseResults[TokenActionsResponse]:
         return self.with_endpoint('api').request_get(
             'wallets/tokens', query
         )

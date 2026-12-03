@@ -6,22 +6,22 @@ from client.client import Client
 def test_client():
     client = Client('http://127.0.0.1:4002')
 
-    assert hasattr(client, 'connection') == True
-    assert hasattr(client, 'api_nodes') == True
-    assert hasattr(client, 'blockchain') == True
-    assert hasattr(client, 'blocks') == True
-    assert hasattr(client, 'commits') == True
-    assert hasattr(client, 'contracts') == True
-    assert hasattr(client, 'evm') == True
-    assert hasattr(client, 'node') == True
-    assert hasattr(client, 'peers') == True
-    assert hasattr(client, 'receipts') == True
-    assert hasattr(client, 'rounds') == True
-    assert hasattr(client, 'tokens') == True
-    assert hasattr(client, 'transactions') == True
-    assert hasattr(client, 'validators') == True
-    assert hasattr(client, 'votes') == True
-    assert hasattr(client, 'wallets') == True
+    assert hasattr(client, 'connection')
+    assert hasattr(client, 'api_nodes')
+    assert hasattr(client, 'blockchain')
+    assert hasattr(client, 'blocks')
+    assert hasattr(client, 'commits')
+    assert hasattr(client, 'contracts')
+    assert hasattr(client, 'evm')
+    assert hasattr(client, 'node')
+    assert hasattr(client, 'peers')
+    assert hasattr(client, 'receipts')
+    assert hasattr(client, 'rounds')
+    assert hasattr(client, 'tokens')
+    assert hasattr(client, 'transactions')
+    assert hasattr(client, 'validators')
+    assert hasattr(client, 'votes')
+    assert hasattr(client, 'wallets')
 
 
 def test_client_switches_back_to_api_host_after_using_another_endpoint():

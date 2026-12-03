@@ -44,7 +44,8 @@ class BlockResponse(TypedDict, total=False):
     version: int
 
 
-# Functional form required: keys contain dots (e.g. 'height.from') which are not valid Python identifiers
+# Functional form required: keys contain dots (e.g. 'height.from') which are not
+# valid Python identifiers
 BlocksQuery = TypedDict(
     'BlocksQuery',
     {
