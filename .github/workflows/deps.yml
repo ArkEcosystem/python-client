@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Update Python dependencies
+      - name: Update dependencies
         run: |
           python3 -m venv venv
           venv/bin/python .github/scripts/update_dependencies.py
@@ -42,10 +42,10 @@ jobs:
           add-paths: |
             setup.py
             requirements.txt
-          commit-message: "${{ matrix.prefix }}: update Python dependencies"
+          commit-message: "${{ matrix.prefix }}: update dependencies"
           committer: GitHub <noreply@github.com>
           author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>
-          branch: chore/${{ matrix.branch }}/update-python-dependencies
+          branch: chore/${{ matrix.branch }}/update-dependencies
           delete-branch: true
-          title: "${{ matrix.prefix }}: update Python dependencies"
+          title: "${{ matrix.prefix }}: update dependencies"
           draft: false
