@@ -90,6 +90,16 @@ pytest
 
 You can find installation instructions and detailed instructions on how to use this package at the [dedicated documentation site](https://docs.ark.io/sdk/clients/usage.html).
 
+## Releases
+
+Releases are published to [PyPI](https://pypi.org/project/arkecosystem-client/) by a GitHub action that runs when a commit prefixed with `release:` lands on `master` or `feat/mainsail`.
+
+1. Update `version` in `setup.py`, e.g. `version='2.1.0'`.
+2. Move the `Unreleased` entries in `CHANGELOG.md` under a heading for the new version, e.g. `## 2.1.0 - 2026-12-03`.
+3. Open a PR into `master` (or `feat/mainsail`) titled with the version, e.g. `release: 2.1.0`, and make sure the merge commit message starts with `release:`.
+
+PyPI does not accept a version that has already been published, so the release fails if the version has not been bumped.
+
 ## Security
 
 If you discover a security vulnerability within this package, please send an e-mail to security@ark.io. All security vulnerabilities will be promptly addressed.
