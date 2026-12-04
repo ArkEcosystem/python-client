@@ -1,0 +1,32 @@
+name: Publish
+
+on:
+  push:
+    branches:
+      - "master"
+      - "feat/mainsail"
+
+jobs:
+  pypi:
+    if: startsWith(github.event.head_commit.message, 'release:')
+    runs-on: ubuntu-latest
+    environment: pypi
+
+    permissions:
+      id-token: write # OIDC trusted publishing
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: build package
+        run: |
+          python3 -m pip install build
+          python3 -m build
+
+      - name: publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
