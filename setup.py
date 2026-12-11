@@ -26,7 +26,7 @@ extras_require = {
 setuptools.setup(
     name='arkecosystem-client',
     description='A simple Python API client for the ARK Blockchain.',
-    version='2.0.0',
+    version='3.0.0',
     author='Ark Ecosystem',
     author_email='info@client.io',
     url='https://github.com/ArkEcosystem/python-client',
